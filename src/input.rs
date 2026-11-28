@@ -21,7 +21,7 @@ impl AppState {
     }
 }
 
-/
+
 pub fn handle_input_and_timer(state: &mut AppState) -> bool {
     
     if is_key_pressed(KeyCode::Escape) {
