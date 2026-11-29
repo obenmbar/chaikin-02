@@ -38,7 +38,14 @@ pub fn handle_input_and_timer(state: &mut AppState) -> bool {
 
     if is_mouse_button_pressed(MouseButton::Left) {
         let (mx, my) = mouse_position();
-        state.points.push(Point::new(mx, my));
+        let exist = state.points.iter().any(|point| point.x == mx&& point.y == my);
+        let margin = 1.0;
+        let youcan = mx > margin && mx < screen_width() - margin && my > margin && my < screen_height() - margin; 
+
+        if !exist  && youcan{
+            state.points.push(Point::new(mx, my));
+        }
+        
         state.show_empty_msg = false;
         state.animating = false;
         state.step = 0;
