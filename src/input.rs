@@ -36,18 +36,15 @@ pub fn handle_input_and_timer(state: &mut AppState) -> bool {
         state.show_empty_msg = false;
     }
 
-    
     if is_mouse_button_pressed(MouseButton::Left) {
         let (mx, my) = mouse_position();
         state.points.push(Point::new(mx, my));
         state.show_empty_msg = false;
-       
         state.animating = false;
         state.step = 0;
         state.timer = 0.0;
     }
 
-    // 4. تشغيل الأنيماسيون بـ Enter
     if is_key_pressed(KeyCode::Enter) {
         if state.points.is_empty() {
             state.show_empty_msg = true;

@@ -17,28 +17,25 @@ async fn main() {
         clear_background(BLACK);
 
         for pt in &state.points {
-            draw_circle_lines(pt.x, pt.y, 4.0, 1.5, WHITE);
+            draw_circle_lines(pt.x, pt.y, 2.5, 1.0, WHITE);
         }
 
-     
-        let curve_points: Vec<Point> = if state.points.len() < 3 || !state.animating || state.step == 0 {
-            state.points.clone()
-        } else {
-            let mut pts = Vec::new();
-            pts.push(state.points[0]); 
-            pts.extend(chaikin_steps(&state.points, state.step));
-            pts.push(*state.points.last().unwrap()); 
-            pts
-        };
+        if state.animating && state.points.len() >= 2 {
+            let curve_points: Vec<Point> = if state.points.len() == 2 || state.step == 0 {
+                state.points.clone()
+            } else {
+                let mut pts = Vec::new();
+                pts.push(state.points[0]);
+                pts.extend(chaikin_steps(&state.points, state.step));
+                pts.push(*state.points.last().unwrap());
+                pts
+            };
 
-        
-        if curve_points.len() >= 2 {
             for pair in curve_points.windows(2) {
-                draw_line(pair[0].x, pair[0].y, pair[1].x, pair[1].y, 1.5, SKYBLUE);
+                draw_line(pair[0].x, pair[0].y, pair[1].x, pair[1].y, 1.5,  Color::from_rgba(70, 130, 180, 255));
             }
         }
 
-        
         if state.show_empty_msg {
             draw_text("Please place at least 1 point first!", 20.0, 30.0, 22.0, RED);
         } else if state.animating && state.points.len() >= 3 {
